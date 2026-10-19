@@ -727,8 +727,18 @@
       "General": {
         "promedios": {
           label: "Promedios generales",
-          query: `SELECT A, B, C, D WHERE A IS NOT NULL AND (B IS NOT NULL OR C IS NOT NULL OR D IS NOT NULL) LABEL A "Año", B "ObSBA", C "Promedio Mercado", D "Promedio salud"`,
-          chartType: 'ColumnChart'
+          years: {
+            "2025": {
+              label: "Promedios generales 2025",
+              query: `SELECT A, B, C, D WHERE A IS NOT NULL AND (B IS NOT NULL OR C IS NOT NULL OR D IS NOT NULL) LABEL A "Año", B "ObSBA", C "Promedio Mercado", D "Promedio salud"`,
+              chartType: 'ColumnChart'
+            },
+            "2026": {
+              label: "Promedios generales 2026",
+              query: `SELECT G, H, I, J WHERE G IS NOT NULL AND (H IS NOT NULL OR I IS NOT NULL OR J IS NOT NULL) LABEL G "Año", H "ObSBA", I "Promedio Mercado", J "Promedio salud"`,
+              chartType: 'ColumnChart'
+            }
+          }
         }
       },
       "Instagram": {
@@ -1117,6 +1127,7 @@
         btn.className = 'nav-btn';
         btn.dataset.social = k;
         btn.textContent = SHEETS[k].label || k;
+        if (k === currentSocial) btn.classList.add('active');
         btn.onclick = () => {
           document.querySelectorAll('#socialNav .nav-btn').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
@@ -1205,7 +1216,6 @@
         return;
       }
 
-      document.getElementById('cardTitle').textContent = `${SHEETS[social].label} — ${chartCfg.label}`;
       infoDiv.textContent = '';
       auxContainer.innerHTML = '';
       if (auxGroup) auxGroup.style.display = 'none';
@@ -1220,6 +1230,8 @@
         }
         activeCfg = { ...chartCfg, ...chartCfg.years[currentYear] };
       }
+
+      document.getElementById('cardTitle').textContent = `${SHEETS[social].label} — ${activeCfg.label || chartCfg.label}`;
 
       const gid = SHEETS[social].gid;
       const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?gid=${gid}&tqx=out:json&tq=${encodeURIComponent(activeCfg.query)}`;
