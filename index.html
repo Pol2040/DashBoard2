@@ -820,7 +820,7 @@
       "General": {
         "promedios": {
           label: "Promedios generales",
-          compareYears: { current: "2026", previous: "2025", sourceChart: "promedios" },
+          compareWithPreviousYear: true,
           years: {
             "2025": {
               label: "Promedios generales 2025",
@@ -1441,29 +1441,24 @@
             updateAuxCardsByRow(0, filterDataTable(originalTable), activeCfg);
           }
 
-          if (chartCfg.compareYears) {
-            const { current, previous, sourceChart } = chartCfg.compareYears;
-            const yearsCfg = CHARTS_BY_SHEET[social]?.[sourceChart]?.years;
-            if (yearsCfg?.[current] && yearsCfg?.[previous]) {
-              const currentPromise = currentYear === current
-                ? Promise.resolve(originalTable)
-                : fetchSheetTable(gid, yearsCfg[current].query);
-              const previousPromise = currentYear === previous
-                ? Promise.resolve(originalTable)
-                : fetchSheetTable(gid, yearsCfg[previous].query);
+          if (chartCfg.compareWithPreviousYear && chartCfg.years) {
+            const prevYearNum = Number(currentYear) - 1;
+            const previousYear = Number.isFinite(prevYearNum) ? String(prevYearNum) : null;
+            const prevCfg = previousYear ? chartCfg.years[previousYear] : null;
 
-              Promise.all([currentPromise, previousPromise])
-                .then(([currentTable, previousTable]) => {
+            if (prevCfg) {
+              fetchSheetTable(gid, prevCfg.query)
+                .then(previousTable => {
                   if (loadId !== activeLoadId) return;
-                  const items = buildComparisonDataset(currentTable, previousTable);
+                  const items = buildComparisonDataset(originalTable, previousTable);
                   if (auxGroup) auxGroup.style.display = 'flex';
-                  subtitle.textContent = `Comparación período equivalente: ${current} frente a ${previous}`;
-                  renderComparisonSection(auxContainer, items, current, previous);
+                  subtitle.textContent = `Comparación período equivalente: ${currentYear} frente a ${previousYear}`;
+                  renderComparisonSection(auxContainer, items, currentYear, previousYear);
                 })
                 .catch(err => {
                   if (loadId !== activeLoadId) return;
                   if (auxGroup) auxGroup.style.display = 'flex';
-                  subtitle.textContent = `Comparación período equivalente: ${current} frente a ${previous}`;
+                  subtitle.textContent = `Comparación período equivalente: ${currentYear} frente a ${previousYear}`;
                   auxContainer.innerHTML = `<span style="color:var(--danger);font-weight:700;">Error al cargar comparativa: ${escapeHtml(err.message)}</span>`;
                   console.error('Error al cargar comparativa:', err);
                 });
