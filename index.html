@@ -528,6 +528,115 @@
       transform: translateX(3px);
     }
 
+    /* ================= TARJETAS COMPARATIVAS (VA y VR) ================= */
+    .comp-legend {
+      width: 100%;
+      box-sizing: border-box;
+      margin-bottom: 1.25rem;
+      padding: 0.9rem 1.25rem;
+      border-radius: 0.85rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem 1.5rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .comp-legend-item strong {
+      color: var(--text-main);
+    }
+
+    .card-comparativa {
+      background: var(--card-bg);
+      border-radius: 1rem;
+      border: 1px solid var(--border-color);
+      border-top: 5px solid var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-submain {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-top: -0.6rem;
+    }
+
+    .comp-var-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .comp-var-box {
+      padding: 0.75rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border-color);
+      background: rgba(148, 163, 184, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .comp-var-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .comp-var-value {
+      font-size: 1.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .comp-var-formula {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .comp-metric-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .comp-metric-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      font-weight: 700;
+    }
+
+    .comp-metric-vals {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .comp-metric-vars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+
+    .comp-pos {
+      color: var(--success);
+    }
+
+    .comp-neg {
+      color: var(--danger);
+    }
+
+    .comp-neutral {
+      color: var(--text-muted);
+    }
+
     /* ================= RESPONSIVE ADJUSTMENTS ================= */
 
     @media (max-width: 640px) {
@@ -552,6 +661,10 @@
       .card-title {
         margin-bottom: 0.75rem;
         font-size: 1.1rem;
+      }
+
+      .comp-var-grid {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -727,6 +840,7 @@
       "General": {
         "promedios": {
           label: "Promedios generales",
+          compareYears: { current: "2026", previous: "2025", sourceChart: "promedios" },
           years: {
             "2025": {
               label: "Promedios generales 2025",
@@ -739,6 +853,12 @@
               chartType: 'ColumnChart'
             }
           }
+        },
+        "comparativa": {
+          label: "Comparativa 2026 vs 2025",
+          chartType: 'Card',
+          cardTemplate: 'comparativaAnual',
+          compareYears: { current: "2026", previous: "2025", sourceChart: "promedios" }
         }
       },
       "Instagram": {
@@ -1053,6 +1173,7 @@
     let selectedFilters = new Set();
     let currentData = null;
     let currentChartCfg = null;
+    let activeLoadId = 0;
 
     /* ========== Inicializar Google Charts ========== */
     google.charts.load('current', { packages: ['corechart'] });
@@ -1199,7 +1320,26 @@
       loadSelectedChart();
     }
 
+    function fetchSheetTable(gid, query) {
+      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?gid=${gid}&tqx=out:json&tq=${encodeURIComponent(query)}`;
+      return fetch(url)
+        .then(r => {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.text();
+        })
+        .then(text => {
+          const m = text.match(/google\.visualization\.Query\.setResponse\(([\s\S]*?)\);/);
+          if (!m) throw new Error('No se pudo parsear la respuesta');
+
+          const json = JSON.parse(m[1]);
+          if (!json.table || !json.table.cols?.length) throw new Error('La hoja no devolvió columnas');
+
+          return new google.visualization.DataTable(json.table);
+        });
+    }
+
     function loadSelectedChart() {
+      const loadId = ++activeLoadId;
       const social = currentSocial;
       const chartKey = currentChart;
       const chartCfg = CHARTS_BY_SHEET[social]?.[chartKey];
@@ -1234,23 +1374,39 @@
       document.getElementById('cardTitle').textContent = `${SHEETS[social].label} — ${activeCfg.label || chartCfg.label}`;
 
       const gid = SHEETS[social].gid;
-      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?gid=${gid}&tqx=out:json&tq=${encodeURIComponent(activeCfg.query)}`;
-
       chartArea.innerHTML = '<div style="display:flex;justify-content:center;align-items:center;height:200px">Cargando datos...</div>';
 
-      fetch(url)
-        .then(r => {
-          if (!r.ok) throw new Error('HTTP ' + r.status);
-          return r.text();
-        })
-        .then(text => {
-          const m = text.match(/google\.visualization\.Query\.setResponse\(([\s\S]*?)\);/);
-          if (!m) throw new Error('No se pudo parsear la respuesta');
+      if (activeCfg.chartType === 'Card' && activeCfg.compareYears) {
+        const { current, previous, sourceChart } = activeCfg.compareYears;
+        const yearsCfg = CHARTS_BY_SHEET[social]?.[sourceChart]?.years;
+        if (!yearsCfg?.[current] || !yearsCfg?.[previous]) {
+          chartArea.innerHTML = '<span style="color:var(--danger);font-weight:700;">Configuración de comparación incompleta.</span>';
+          return;
+        }
 
-          const json = JSON.parse(m[1]);
-          if (!json.table || !json.table.cols?.length) throw new Error('La hoja no devolvió columnas');
+        Promise.all([
+          fetchSheetTable(gid, yearsCfg[current].query),
+          fetchSheetTable(gid, yearsCfg[previous].query)
+        ])
+          .then(([currentTable, previousTable]) => {
+            if (loadId !== activeLoadId) return;
+            currentData = currentTable;
+            selectedFilters.clear();
+            updateFilterUI(currentTable);
+            const items = buildComparisonDataset(currentTable, previousTable);
+            renderComparisonSection(chartArea, items, current, previous);
+          })
+          .catch(err => {
+            if (loadId !== activeLoadId) return;
+            chartArea.innerHTML = `<span style="color:var(--danger);font-weight:700;">Error: ${err.message}</span>`;
+            console.error(err);
+          });
+        return;
+      }
 
-          const originalTable = new google.visualization.DataTable(json.table);
+      fetchSheetTable(gid, activeCfg.query)
+        .then(originalTable => {
+          if (loadId !== activeLoadId) return;
           currentData = originalTable;
 
           // Update filters UI if it's the first load for this chart
@@ -1338,8 +1494,38 @@
           if (Array.isArray(activeCfg.auxColumns)) {
             updateAuxCardsByRow(0, filterDataTable(originalTable), activeCfg);
           }
+
+          if (chartCfg.compareYears) {
+            const { current, previous, sourceChart } = chartCfg.compareYears;
+            const yearsCfg = CHARTS_BY_SHEET[social]?.[sourceChart]?.years;
+            if (yearsCfg?.[current] && yearsCfg?.[previous]) {
+              const currentPromise = currentYear === current
+                ? Promise.resolve(originalTable)
+                : fetchSheetTable(gid, yearsCfg[current].query);
+              const previousPromise = currentYear === previous
+                ? Promise.resolve(originalTable)
+                : fetchSheetTable(gid, yearsCfg[previous].query);
+
+              Promise.all([currentPromise, previousPromise])
+                .then(([currentTable, previousTable]) => {
+                  if (loadId !== activeLoadId) return;
+                  const items = buildComparisonDataset(currentTable, previousTable);
+                  if (auxGroup) auxGroup.style.display = 'flex';
+                  subtitle.textContent = `Comparación período equivalente: ${current} frente a ${previous}`;
+                  renderComparisonSection(auxContainer, items, current, previous);
+                })
+                .catch(err => {
+                  if (loadId !== activeLoadId) return;
+                  if (auxGroup) auxGroup.style.display = 'flex';
+                  subtitle.textContent = `Comparación período equivalente: ${current} frente a ${previous}`;
+                  auxContainer.innerHTML = `<span style="color:var(--danger);font-weight:700;">Error al cargar comparativa: ${escapeHtml(err.message)}</span>`;
+                  console.error('Error al cargar comparativa:', err);
+                });
+            }
+          }
         })
         .catch(err => {
+          if (loadId !== activeLoadId) return;
           chartArea.innerHTML = `<span style="color:var(--danger);font-weight:700;">Error: ${err.message}</span>`;
           console.error(err);
         });
@@ -1630,6 +1816,154 @@
         dt.addRow(row);
       }
       return dt;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function toNumericOrNull(val) {
+      if (val === null || val === undefined || val === '') return null;
+      const num = Number(val);
+      return Number.isFinite(num) ? num : null;
+    }
+
+    function buildComparisonDataset(currentTable, previousTable) {
+      const prevByKey = new Map();
+      const prevLabels = [];
+      for (let c = 1; c < previousTable.getNumberOfColumns(); c++) {
+        prevLabels.push(previousTable.getColumnLabel(c));
+      }
+
+      for (let r = 0; r < previousTable.getNumberOfRows(); r++) {
+        const rawName = String(previousTable.getValue(r, 0) ?? '').trim();
+        if (!rawName) continue;
+        const metrics = {};
+        for (let c = 1; c < previousTable.getNumberOfColumns(); c++) {
+          metrics[previousTable.getColumnLabel(c)] = toNumericOrNull(previousTable.getValue(r, c));
+        }
+        prevByKey.set(rawName.toLowerCase(), metrics);
+      }
+
+      const items = [];
+      for (let r = 0; r < currentTable.getNumberOfRows(); r++) {
+        const name = String(currentTable.getValue(r, 0) ?? '').trim();
+        if (!name) continue;
+        const prevMetrics = prevByKey.get(name.toLowerCase()) || {};
+        const metrics = [];
+
+        for (let c = 1; c < currentTable.getNumberOfColumns(); c++) {
+          const label = currentTable.getColumnLabel(c);
+          const actual = toNumericOrNull(currentTable.getValue(r, c));
+          const anterior = Object.prototype.hasOwnProperty.call(prevMetrics, label)
+            ? prevMetrics[label]
+            : (prevLabels[c - 1] ? prevMetrics[prevLabels[c - 1]] ?? null : null);
+
+          const va = (actual !== null && anterior !== null) ? (actual - anterior) : null;
+          const vr = (actual !== null && anterior !== null && anterior !== 0)
+            ? ((actual - anterior) / anterior) * 100
+            : null;
+
+          metrics.push({ label, actual, anterior, va, vr });
+        }
+
+        items.push({ name, metrics });
+      }
+      return items;
+    }
+
+    function formatVariationNumber(val, suffix, forceSigned) {
+      if (val === null || val === undefined || !Number.isFinite(val)) return 'N/D';
+      const decimals = (val !== 0 && Math.abs(val) < 0.005) ? 3 : 2;
+      const absFormatted = Math.abs(val).toLocaleString('es-AR', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+      const sign = val > 0 ? (forceSigned ? '+' : '') : (val < 0 ? '-' : '');
+      return `${sign}${absFormatted}${suffix}`;
+    }
+
+    function getVariationClass(val) {
+      if (val === null || val === undefined || !Number.isFinite(val) || val === 0) return 'comp-neutral';
+      return val > 0 ? 'comp-pos' : 'comp-neg';
+    }
+
+    function renderComparisonLegendHtml(currentLabel, previousLabel) {
+      const curr = escapeHtml(currentLabel);
+      const prev = escapeHtml(previousLabel);
+      return `
+        <div class="comp-legend">
+          <span class="comp-legend-item"><strong>Período:</strong> ${curr} (Actual) vs. ${prev} (Anterior)</span>
+          <span class="comp-legend-item"><strong>Variación absoluta (VA):</strong> puntos porcentuales (pp) · <code>ValorActual − ValorAnterior</code></span>
+          <span class="comp-legend-item"><strong>Variación relativa (VR):</strong> cambio porcentual (%) · <code>(Actual − Anterior) / Anterior × 100</code></span>
+        </div>
+      `;
+    }
+
+    function renderComparativaCard(item, currentLabel, previousLabel) {
+      const curr = escapeHtml(currentLabel);
+      const prev = escapeHtml(previousLabel);
+      const safeName = escapeHtml(item.name);
+      const [primary, ...secondary] = item.metrics;
+      const primaryActual = formatVariationNumber(primary?.actual, '%', false);
+      const primaryAnterior = formatVariationNumber(primary?.anterior, '%', false);
+      const primaryVA = formatVariationNumber(primary?.va, ' pp', true);
+      const primaryVR = formatVariationNumber(primary?.vr, '%', true);
+
+      const secondaryHtml = secondary.map(m => `
+        <hr/>
+        <div class="comp-metric-row">
+          <div class="comp-metric-header">
+            <span>${escapeHtml(m.label)}</span>
+            <span class="comp-metric-vals">${curr}: ${formatVariationNumber(m.actual, '%', false)} · ${prev}: ${formatVariationNumber(m.anterior, '%', false)}</span>
+          </div>
+          <div class="comp-metric-vars">
+            <span class="${getVariationClass(m.va)}" title="VA = ValorActual - ValorAnterior">VA: ${formatVariationNumber(m.va, ' pp', true)}</span>
+            <span class="${getVariationClass(m.vr)}" title="VR = (Actual - Anterior) / Anterior * 100">VR: ${formatVariationNumber(m.vr, '%', true)}</span>
+          </div>
+        </div>
+      `).join('');
+
+      return `
+        <div class="card card-top card-comparativa">
+          <div class="card-rank">${safeName} · ${curr} vs ${prev}</div>
+          <div class="card-main">${escapeHtml(primary ? primary.label : 'ObSBA')}: ${primaryActual}</div>
+          <div class="card-submain">Período ${prev}: <strong>${primaryAnterior}</strong></div>
+          <div class="comp-var-grid">
+            <div class="comp-var-box" title="VA = ValorActual - ValorAnterior">
+              <span class="comp-var-label">Variación absoluta (VA)</span>
+              <span class="comp-var-value ${getVariationClass(primary?.va)}">${primaryVA}</span>
+              <span class="comp-var-formula">Diferencia en pp</span>
+            </div>
+            <div class="comp-var-box" title="VR = (Actual - Anterior) / Anterior * 100">
+              <span class="comp-var-label">Variación relativa (VR)</span>
+              <span class="comp-var-value ${getVariationClass(primary?.vr)}">${primaryVR}</span>
+              <span class="comp-var-formula">Cambio % vs. ${prev}</span>
+            </div>
+          </div>
+          ${secondaryHtml ? `<div class="card-stats">${secondaryHtml}</div>` : ''}
+        </div>
+      `;
+    }
+
+    function renderComparisonSection(container, items, currentLabel, previousLabel) {
+      if (!items || items.length === 0) {
+        container.innerHTML = '<div style="color:var(--danger)">No hay datos para comparar entre los períodos seleccionados.</div>';
+        return;
+      }
+
+      const cardsHtml = items.map(item => renderComparativaCard(item, currentLabel, previousLabel)).join('');
+      container.innerHTML = `
+        ${renderComparisonLegendHtml(currentLabel, previousLabel)}
+        <div class="card-grid" style="width:100%">
+          ${cardsHtml}
+        </div>
+      `;
     }
 
     const CARD_TEMPLATES = {
