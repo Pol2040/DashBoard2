@@ -833,12 +833,6 @@
               chartType: 'ColumnChart'
             }
           }
-        },
-        "comparativa": {
-          label: "Comparativa 2026 vs 2025",
-          chartType: 'Card',
-          cardTemplate: 'comparativaAnual',
-          compareYears: { current: "2026", previous: "2025", sourceChart: "promedios" }
         }
       },
       "Instagram": {
@@ -1355,34 +1349,6 @@
 
       const gid = SHEETS[social].gid;
       chartArea.innerHTML = '<div style="display:flex;justify-content:center;align-items:center;height:200px">Cargando datos...</div>';
-
-      if (activeCfg.chartType === 'Card' && activeCfg.compareYears) {
-        const { current, previous, sourceChart } = activeCfg.compareYears;
-        const yearsCfg = CHARTS_BY_SHEET[social]?.[sourceChart]?.years;
-        if (!yearsCfg?.[current] || !yearsCfg?.[previous]) {
-          chartArea.innerHTML = '<span style="color:var(--danger);font-weight:700;">Configuración de comparación incompleta.</span>';
-          return;
-        }
-
-        Promise.all([
-          fetchSheetTable(gid, yearsCfg[current].query),
-          fetchSheetTable(gid, yearsCfg[previous].query)
-        ])
-          .then(([currentTable, previousTable]) => {
-            if (loadId !== activeLoadId) return;
-            currentData = currentTable;
-            selectedFilters.clear();
-            updateFilterUI(currentTable);
-            const items = buildComparisonDataset(currentTable, previousTable);
-            renderComparisonSection(chartArea, items, current, previous);
-          })
-          .catch(err => {
-            if (loadId !== activeLoadId) return;
-            chartArea.innerHTML = `<span style="color:var(--danger);font-weight:700;">Error: ${err.message}</span>`;
-            console.error(err);
-          });
-        return;
-      }
 
       fetchSheetTable(gid, activeCfg.query)
         .then(originalTable => {
