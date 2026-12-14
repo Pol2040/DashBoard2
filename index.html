@@ -529,26 +529,6 @@
     }
 
     /* ================= TARJETAS COMPARATIVAS (VA y VR) ================= */
-    .comp-legend {
-      width: 100%;
-      box-sizing: border-box;
-      margin-bottom: 1.25rem;
-      padding: 0.9rem 1.25rem;
-      border-radius: 0.85rem;
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.75rem 1.5rem;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .comp-legend-item strong {
-      color: var(--text-main);
-    }
-
     .card-comparativa {
       background: var(--card-bg);
       border-radius: 1rem;
@@ -1893,18 +1873,6 @@
       return val > 0 ? 'comp-pos' : 'comp-neg';
     }
 
-    function renderComparisonLegendHtml(currentLabel, previousLabel) {
-      const curr = escapeHtml(currentLabel);
-      const prev = escapeHtml(previousLabel);
-      return `
-        <div class="comp-legend">
-          <span class="comp-legend-item"><strong>Período:</strong> ${curr} (Actual) vs. ${prev} (Anterior)</span>
-          <span class="comp-legend-item"><strong>Variación absoluta (VA):</strong> puntos porcentuales (pp) · <code>ValorActual − ValorAnterior</code></span>
-          <span class="comp-legend-item"><strong>Variación relativa (VR):</strong> cambio porcentual (%) · <code>(Actual − Anterior) / Anterior × 100</code></span>
-        </div>
-      `;
-    }
-
     function renderComparativaCard(item, currentLabel, previousLabel) {
       const curr = escapeHtml(currentLabel);
       const prev = escapeHtml(previousLabel);
@@ -1959,7 +1927,6 @@
 
       const cardsHtml = items.map(item => renderComparativaCard(item, currentLabel, previousLabel)).join('');
       container.innerHTML = `
-        ${renderComparisonLegendHtml(currentLabel, previousLabel)}
         <div class="card-grid" style="width:100%">
           ${cardsHtml}
         </div>
