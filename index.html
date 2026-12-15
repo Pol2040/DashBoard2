@@ -865,20 +865,6 @@
       margin-right: 0.35rem;
     }
 
-    .bimester-outlier-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      cursor: pointer;
-    }
-
-    .bimester-outlier-toggle input {
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-
     .bimester-table-wrap {
       width: 100%;
       overflow-x: auto;
@@ -1090,12 +1076,12 @@
           years: {
             "2025": {
               label: "Promedios generales 2025",
-              query: `SELECT A, B, C, D WHERE A IS NOT NULL AND (B IS NOT NULL OR C IS NOT NULL OR D IS NOT NULL) LABEL A "Año", B "ObSBA", C "Promedio Mercado", D "Promedio salud"`,
+              query: `SELECT A, B, C, D WHERE A IS NOT NULL AND (B IS NOT NULL OR C IS NOT NULL OR D IS NOT NULL) LABEL A "Red Social", B "ObSBA", C "Promedio Mercado", D "Promedio salud"`,
               chartType: 'ColumnChart'
             },
             "2026": {
               label: "Promedios generales 2026",
-              query: `SELECT G, H, I, J WHERE G IS NOT NULL AND (H IS NOT NULL OR I IS NOT NULL OR J IS NOT NULL) LABEL G "Año", H "ObSBA", I "Promedio Mercado", J "Promedio salud"`,
+              query: `SELECT G, H, I, J WHERE G IS NOT NULL AND (H IS NOT NULL OR I IS NOT NULL OR J IS NOT NULL) LABEL G "Red Social", H "ObSBA", I "Promedio Mercado", J "Promedio salud"`,
               chartType: 'ColumnChart'
             }
           }
@@ -1116,12 +1102,12 @@
         },
         "bimestral": {
           label: "Tasa de compromiso por bimestres", //AA
-          query: `SELECT M, N, O, P, Q, R, S WHERE M IS NOT NULL AND (N IS NOT NULL OR O IS NOT NULL OR P IS NOT NULL OR Q IS NOT NULL OR R IS NOT NULL OR S IS NOT NULL) LABEL M "Bimestre", N "ObSBA", O "Promedio Mercado", P "Promedio salud", Q "Media Interacciones", R "Media Likes", S "Media Comentarios"`,
+          query: `SELECT M, N, O, P, Q, R, S WHERE M IS NOT NULL AND (N IS NOT NULL OR O IS NOT NULL OR P IS NOT NULL OR Q IS NOT NULL OR R IS NOT NULL OR S IS NOT NULL) LABEL M "Año", N "B1", O "B2", P "B3", Q "B4", R "B5", S "B6"`,
           chartType: 'ColumnChart'
         },
         "tipo_post": {
           label: "Anual. Por tipo de publicación",
-          query: `SELECT J, K, L WHERE J IS NOT NULL AND (K IS NOT NULL OR L IS NOT NULL) LABEL J "Año", K "ObSBA", L "Promedio Mercado"`,
+          query: `SELECT J, K, L WHERE J IS NOT NULL AND (K IS NOT NULL OR L IS NOT NULL) LABEL J "Año", K "Imagen", L "Reel"`,
           chartType: 'ColumnChart'
         },
         "Top_Anual": { //AA
@@ -1165,7 +1151,7 @@
         },
         "bimestral": {
           label: "Tasa de compromiso por bimestres.",
-          query: `SELECT M, N, O, P, Q, R, S WHERE M IS NOT NULL AND (N IS NOT NULL OR O IS NOT NULL OR P IS NOT NULL OR Q IS NOT NULL OR R IS NOT NULL OR S IS NOT NULL) LABEL M "Bimestre", N "ObSBA", O "Promedio Mercado", P "Promedio salud", Q "Media Interacciones", R "Media Likes", S "Media Comentarios"`,
+          query: `SELECT M, N, O, P, Q, R, S WHERE M IS NOT NULL AND (N IS NOT NULL OR O IS NOT NULL OR P IS NOT NULL OR Q IS NOT NULL OR R IS NOT NULL OR S IS NOT NULL) LABEL M "Año", N "B1", O "B2", P "B3", Q "B4", R "B5", S "B6"`,
           chartType: 'ColumnChart'
         },
         "tipo_post": {
@@ -1214,25 +1200,25 @@
         },
         "bimestral": {
           label: "Tasa de compromiso por bimestres",
-          query: `SELECT N, O, P, Q, R, S, T WHERE N IS NOT NULL AND (O IS NOT NULL OR P IS NOT NULL OR Q IS NOT NULL OR R IS NOT NULL OR S IS NOT NULL OR T IS NOT NULL) LABEL N "Bimestre", O "ObSBA", P "Promedio Mercado", Q "Promedio salud", R "Media Interacciones", S "Media Likes", T "Media Comentarios"`,
+          query: `SELECT N, O, P, Q, R, S, T WHERE N IS NOT NULL AND (O IS NOT NULL OR P IS NOT NULL OR Q IS NOT NULL OR R IS NOT NULL OR S IS NOT NULL OR T IS NOT NULL) LABEL N "Año", O "B1", P "B2", Q "B3", R "B4", S "B5", T "B6"`,
           chartType: 'ColumnChart'
         },
         "bimestres_tipo": {
           label: "TC por bimestres y tipo",
           years: {
             "2025": {
-              query: `SELECT V, W, X WHERE V IS NOT NULL AND (W IS NOT NULL OR X IS NOT NULL) LABEL V "Bimestre", W "ObSBA", X "Promedio Mercado"`,
+              query: `SELECT V, W, X WHERE V IS NOT NULL AND (W IS NOT NULL OR X IS NOT NULL) LABEL V "Bimestre", W "Imagen", X "Video"`,
               chartType: 'ColumnChart'
             },
             "2026": {
-              query: `SELECT BL, BM, BN WHERE BL IS NOT NULL AND (BM IS NOT NULL OR BN IS NOT NULL) LABEL BL "Bimestre", BM "ObSBA", BN "Promedio Mercado"`,
+              query: `SELECT BL, BM, BN WHERE BL IS NOT NULL AND (BM IS NOT NULL OR BN IS NOT NULL) LABEL BL "Bimestre", BM "Imagen", BN "Video"`,
               chartType: 'ColumnChart'
             }
           }
         },
         "tipo_por_anio": {
           label: "TC por año y tipo",
-          query: `SELECT J, K, L WHERE J IS NOT NULL AND (K IS NOT NULL OR L IS NOT NULL) LABEL J "Año", K "ObSBA", L "Promedio Mercado"`,
+          query: `SELECT J, K, L WHERE J IS NOT NULL AND (K IS NOT NULL OR L IS NOT NULL) LABEL J "Año", K "Imagen", L "Video"`,
           chartType: 'ColumnChart'
         },
         "Top_Anual": { //AA
@@ -1276,18 +1262,18 @@
         },
         "bimestral": {
           label: "Tasa de compromiso. Visualizaciones. Bimestral",
-          query: `SELECT O, P, Q, R, S, T, U WHERE O IS NOT NULL AND (P IS NOT NULL OR Q IS NOT NULL OR R IS NOT NULL OR S IS NOT NULL OR T IS NOT NULL OR U IS NOT NULL) LABEL O "Bimestre", P "ObSBA", Q "Promedio Mercado", R "Promedio salud", S "Media Interacciones", T "Media Likes", U "Media Comentarios"`,
+          query: `SELECT O, P, Q, R, S, T, U WHERE O IS NOT NULL AND (P IS NOT NULL OR Q IS NOT NULL OR R IS NOT NULL OR S IS NOT NULL OR T IS NOT NULL OR U IS NOT NULL) LABEL O "Año", P "B1", Q "B2", R "B3", S "B4", T "B5", U "B6"`,
           chartType: 'ColumnChart'
         },
         "bimestres_tipo": { //AA
           label: "Tasa de compromiso. Por bimestres",
           years: {
             "2025": {
-              query: `SELECT W, X, Y, Z WHERE W IS NOT NULL AND (X IS NOT NULL OR Y IS NOT NULL OR Z IS NOT NULL) LABEL W "Bimestre", X "ObSBA", Y "Promedio Mercado", Z "Promedio salud"`,
+              query: `SELECT W, X, Y, Z WHERE W IS NOT NULL AND (X IS NOT NULL OR Y IS NOT NULL OR Z IS NOT NULL) LABEL W "Bimestre", X "Imagen", Y "Carrousel", Z "Video"`,
               chartType: 'ColumnChart'
             },
             "2026": {
-              query: `SELECT BL, BM, BN, BO WHERE BL IS NOT NULL AND (BM IS NOT NULL OR BN IS NOT NULL OR BO IS NOT NULL) LABEL BL "Bimestre", BM "ObSBA", BN "Promedio Mercado", BO "Promedio salud"`,
+              query: `SELECT BL, BM, BN, BO WHERE BL IS NOT NULL AND (BM IS NOT NULL OR BN IS NOT NULL OR BO IS NOT NULL) LABEL BL "Bimestre", BM "Imagen", BN "Carrousel", BO "Video"`,
               chartType: 'ColumnChart'
             }
           }
@@ -1295,7 +1281,7 @@
         },
         "tipo_x_anio": {
           label: "Anual. Por tipo de publicación",
-          query: `SELECT J, K, L, M WHERE J IS NOT NULL AND (K IS NOT NULL OR L IS NOT NULL OR M IS NOT NULL) LABEL J "Año", K "ObSBA", L "Promedio Mercado", M "Promedio salud"`,
+          query: `SELECT J, K, L, M WHERE J IS NOT NULL AND (K IS NOT NULL OR L IS NOT NULL OR M IS NOT NULL) LABEL J "Año", K "Imagen", L "Carrousel", M "Video"`,
           chartType: 'ColumnChart'
         },
         "Top_Anual": { //AA
@@ -1339,23 +1325,23 @@
         },
         "bimestral": {
           label: "Tasa de compromiso total. Por bimestres",
-          query: `SELECT T, U, V, W, X, Y, Z WHERE T IS NOT NULL AND (U IS NOT NULL OR V IS NOT NULL OR W IS NOT NULL OR X IS NOT NULL OR Y IS NOT NULL OR Z IS NOT NULL) LABEL T "Bimestre", U "ObSBA", V "Promedio Mercado", W "Promedio salud", X "Media Interacciones", Y "Media Likes", Z "Media Comentarios"`,
+          query: `SELECT T, U, V, W, X, Y, Z WHERE T IS NOT NULL AND (U IS NOT NULL OR V IS NOT NULL OR W IS NOT NULL OR X IS NOT NULL OR Y IS NOT NULL OR Z IS NOT NULL) LABEL T "Año", U "B1", V "B2", W "B3", X "B4", Y "B5", Z "B6"`,
           chartType: 'ColumnChart'
         },
         "tc_shorts_bimestral": {
           label: "Tasa de compromiso en SHORTS. Por bimestres",
-          query: `SELECT AA, AB, AC, AD, AE, AF, AG WHERE AA IS NOT NULL AND (AB IS NOT NULL OR AC IS NOT NULL OR AD IS NOT NULL OR AE IS NOT NULL OR AF IS NOT NULL OR AG IS NOT NULL) LABEL AA "Bimestre", AB "ObSBA", AC "Promedio Mercado", AD "Promedio salud", AE "Media Interacciones", AF "Media Likes", AG "Media Comentarios"`,
+          query: `SELECT AA, AB, AC, AD, AE, AF, AG WHERE AA IS NOT NULL AND (AB IS NOT NULL OR AC IS NOT NULL OR AD IS NOT NULL OR AE IS NOT NULL OR AF IS NOT NULL OR AG IS NOT NULL) LABEL AA "Año", AB "B1", AC "B2", AD "B3", AE "B4", AF "B5", AG "B6"`,
           chartType: 'ColumnChart'
         },
         "tc_bimestres_tipo": {
           label: "Tasa de compromiso. Por bimestres",
           years: {
             "2025": {
-              query: `SELECT Q, R, S WHERE Q IS NOT NULL AND (R IS NOT NULL OR S IS NOT NULL) LABEL Q "Bimestre", R "ObSBA", S "Promedio Mercado"`,
+              query: `SELECT Q, R, S WHERE Q IS NOT NULL AND (R IS NOT NULL OR S IS NOT NULL) LABEL Q "Bimestre", R "Video", S "Shorts"`,
               chartType: 'ColumnChart'
             },
             "2026": {
-              query: `SELECT BL, BM, BN, BO WHERE BL IS NOT NULL AND (BM IS NOT NULL OR BN IS NOT NULL OR BO IS NOT NULL) LABEL BL "Bimestre", BM "ObSBA", BN "Promedio Mercado", BO "Promedio salud"`,
+              query: `SELECT BR, BS, BT WHERE BR IS NOT NULL AND (BS IS NOT NULL OR BT IS NOT NULL) LABEL BR "Bimestre", BS "Video", BT "Shorts"`,
               chartType: 'ColumnChart'
             }
           }
@@ -1372,7 +1358,7 @@
         },
         "tipo_x_anio": {
           label: "Tasa de compromiso total por tipo de publicación",
-          query: `SELECT K, L, M WHERE K IS NOT NULL AND (L IS NOT NULL OR M IS NOT NULL) LABEL K "Año", L "ObSBA", M "Promedio Mercado"`,
+          query: `SELECT K, L, M WHERE K IS NOT NULL AND (L IS NOT NULL OR M IS NOT NULL) LABEL K "Año", L "Video", M "Shorts"`,
           chartType: 'ColumnChart'
         },
         "Top_Anual": {
@@ -1428,7 +1414,6 @@
       selectedYears: new Set(),
       selectedBimesters: new Set(BIMESTER_LABELS),
       viewMode: 'overlay',
-      ignoreYearDuplicateOutliers: true,
       outliersDetected: [],
       fetchErrors: []
     };
@@ -2486,15 +2471,6 @@
           }).join('')
         : '';
 
-      const outlierHtml = bimesterState.outliersDetected.length > 0
-        ? `
-          <label class="bimester-outlier-toggle" title="En la planilla de origen algunas celdas como YouTube B1 contienen el número de año (2024/2025/2026) en lugar del engagement.">
-            <input type="checkbox" id="bimesterOutlierToggle" ${bimesterState.ignoreYearDuplicateOutliers ? 'checked' : ''} />
-            <span>Omitir valores atípicos (= año en planilla)</span>
-          </label>
-        `
-        : '';
-
       container.innerHTML = `
         <div class="bimester-controls-grid">
           <div class="bimester-group">
@@ -2528,7 +2504,6 @@
             <button type="button" class="bimester-mode-btn ${bimesterState.viewMode === 'timeline' ? 'active' : ''}" data-bimester-mode="timeline">Evolución continua</button>
           </div>
           ${yearLegendHtml ? `<div class="bimester-year-legend" title="Estilo de trazo por año">${yearLegendHtml}</div>` : ''}
-          ${outlierHtml}
         </div>
       `;
 
@@ -2602,20 +2577,11 @@
           renderBimesterEvolutionView();
         };
       }
-
-      const outlierCheckbox = document.getElementById('bimesterOutlierToggle');
-      if (outlierCheckbox) {
-        outlierCheckbox.onchange = () => {
-          bimesterState.ignoreYearDuplicateOutliers = outlierCheckbox.checked;
-          renderBimesterEvolutionView();
-        };
-      }
     }
 
     function getBimesterCellValue(socialKey, year, bimester) {
       const cell = bimesterState.dataBySocial?.[socialKey]?.[year]?.[bimester];
-      if (!cell || cell.value === null) return null;
-      if (bimesterState.ignoreYearDuplicateOutliers && cell.isOutlier) return null;
+      if (!cell || cell.value === null || cell.isOutlier) return null;
       return cell.value;
     }
 
@@ -2809,8 +2775,8 @@
         bimesterState.selectedBimesters.has(o.bimester)
       );
 
-      const noticeHtml = (activeOutliers.length > 0 && bimesterState.ignoreYearDuplicateOutliers)
-        ? `<div class="bimester-notice">Se omitieron ${activeOutliers.length} celda(s) atípica(s) donde la planilla de origen repite el año como valor (${activeOutliers.map(o => `${escapeHtml(o.social)} ${escapeHtml(o.year)} ${escapeHtml(o.bimester)} = ${o.value}`).join(', ')}). Podés mostrarlas desde la casilla superior.</div>`
+      const noticeHtml = activeOutliers.length > 0
+        ? `<div class="bimester-notice">Se omitieron ${activeOutliers.length} celda(s) atípica(s) donde la planilla de origen repite el año como valor (${activeOutliers.map(o => `${escapeHtml(o.social)} ${escapeHtml(o.year)} ${escapeHtml(o.bimester)} = ${o.value}`).join(', ')}).</div>`
         : '';
 
       const cardsHtml = records.map(rec => {
