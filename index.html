@@ -709,6 +709,271 @@
       color: var(--text-main);
       cursor: pointer;
     }
+
+    /* ================= EVOLUCIÓN BIMESTRAL CONTROLS & TABLE ================= */
+    .bimester-controls {
+      display: none;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding: 1.25rem;
+      border-radius: 1rem;
+      border: 1px solid var(--border-color);
+      background: linear-gradient(135deg, var(--glass-bg), var(--glass-bg-alt));
+      backdrop-filter: blur(8px);
+    }
+
+    .bimester-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem 1.5rem;
+      align-items: start;
+    }
+
+    .bimester-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .bimester-group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .bimester-group-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .bimester-quick-btn {
+      background: transparent;
+      border: none;
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0.15rem 0.35rem;
+      border-radius: 0.25rem;
+      transition: var(--transition);
+    }
+
+    .bimester-quick-btn:hover {
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .bimester-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .bimester-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.42rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+      color: var(--text-muted);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      user-select: none;
+    }
+
+    .bimester-chip:hover {
+      border-color: var(--accent);
+      color: var(--text-main);
+    }
+
+    .bimester-chip.active {
+      color: var(--text-main);
+      border-color: var(--chip-color, var(--accent));
+      background: color-mix(in srgb, var(--chip-color, var(--accent)) 18%, var(--card-bg));
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+
+    .bimester-dot {
+      width: 0.625rem;
+      height: 0.625rem;
+      border-radius: 999px;
+      background: var(--chip-color, var(--accent));
+      flex-shrink: 0;
+    }
+
+    .bimester-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .bimester-mode-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      background: var(--bg-color);
+      padding: 0.25rem;
+      border-radius: 0.65rem;
+      border: 1px solid var(--border-color);
+    }
+
+    .bimester-mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.35rem 0.75rem;
+      border-radius: 0.45rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .bimester-mode-btn.active {
+      background: var(--accent);
+      color: var(--bg-color);
+    }
+
+    .bimester-year-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .bimester-line-sample {
+      display: inline-block;
+      width: 22px;
+      height: 0;
+      border-top: 2.5px solid var(--text-main);
+      vertical-align: middle;
+      margin-right: 0.35rem;
+    }
+
+    .bimester-outlier-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .bimester-outlier-toggle input {
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .bimester-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 1.5rem;
+      border-radius: 1rem;
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+    }
+
+    .bimester-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      min-width: 680px;
+    }
+
+    .bimester-table th,
+    .bimester-table td {
+      padding: 0.7rem 0.85rem;
+      text-align: right;
+      border-bottom: 1px solid var(--border-color);
+      white-space: nowrap;
+    }
+
+    .bimester-table th:first-child,
+    .bimester-table td:first-child {
+      text-align: left;
+      position: sticky;
+      left: 0;
+      background: var(--card-bg);
+      z-index: 1;
+    }
+
+    .bimester-table thead th {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 700;
+      background: rgba(148, 163, 184, 0.08);
+    }
+
+    .bimester-table tbody tr:hover td {
+      background: rgba(56, 189, 248, 0.06);
+    }
+
+    .bimester-table-delta {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-top: 0.1rem;
+    }
+
+    .bimester-net-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .bimester-steps-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+      gap: 0.4rem;
+      margin-top: 0.35rem;
+    }
+
+    .bimester-step-pill {
+      padding: 0.35rem 0.5rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border-color);
+      background: rgba(148, 163, 184, 0.06);
+      font-size: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .bimester-step-label {
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .bimester-notice {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      background: rgba(234, 179, 8, 0.1);
+      color: var(--text-main);
+      font-size: 0.8125rem;
+      margin-bottom: 1rem;
+    }
   </style>
 </head>
 
@@ -791,6 +1056,7 @@
 
         <div class="chart-card">
           <div class="card-title" id="cardTitle">Seleccione una red y un gráfico</div>
+          <div id="bimesterControls" class="bimester-controls"></div>
           <div id="chart_area">Cargando...</div>
           <div id="auxGroup" class="aux-group">
             <div id="auxSubtitle" class="aux-subtitle"></div>
@@ -833,6 +1099,10 @@
               chartType: 'ColumnChart'
             }
           }
+        },
+        "engagement_bimestre": {
+          label: "Engagement por bimestre",
+          chartType: "BimesterEvolution"
         }
       },
       "Instagram": {
@@ -1140,6 +1410,29 @@
 
     const COLORS = ['#38bdf8', '#818cf8', '#34d399', '#fbbf24', '#f87171', '#a78bfa', '#22d3ee', '#94a3b8'];
 
+    const BIMESTER_SOCIAL_KEYS = ['Instagram', 'Facebook', 'X', 'TikTok', 'YouTube'];
+    const BIMESTER_LABELS = ['B1', 'B2', 'B3', 'B4', 'B5', 'B6'];
+    const SOCIAL_VISUALS = {
+      Instagram: { label: 'Instagram', getColor: () => '#e1306c' },
+      Facebook: { label: 'Facebook', getColor: () => '#3b82f6' },
+      X: { label: 'X', getColor: () => document.body.classList.contains('light-mode') ? '#334155' : '#cbd5e1' },
+      TikTok: { label: 'TikTok', getColor: () => '#14b8a6' },
+      YouTube: { label: 'YouTube', getColor: () => '#ef4444' }
+    };
+
+    const bimesterState = {
+      dataBySocial: null,
+      availableYears: [],
+      availableBimesters: [...BIMESTER_LABELS],
+      selectedSocials: new Set(BIMESTER_SOCIAL_KEYS),
+      selectedYears: new Set(),
+      selectedBimesters: new Set(BIMESTER_LABELS),
+      viewMode: 'overlay',
+      ignoreYearDuplicateOutliers: true,
+      outliersDetected: [],
+      fetchErrors: []
+    };
+
     let currentSocial = "General";
     let currentChart = "";
     let currentYear = "";
@@ -1323,8 +1616,10 @@
       const auxContainer = document.getElementById('auxCardsContainer');
       const subtitle = document.getElementById('auxSubtitle');
       const auxGroup = document.getElementById('auxGroup');
+      const bimesterControls = document.getElementById('bimesterControls');
 
       subtitle.textContent = '';
+      if (bimesterControls) bimesterControls.style.display = 'none';
       if (!chartCfg) {
         chartArea.innerHTML = 'No hay configuración para este gráfico.';
         return;
@@ -1335,6 +1630,11 @@
       if (auxGroup) auxGroup.style.display = 'none';
 
       currentChartCfg = chartCfg;
+
+      if (chartCfg.chartType === 'BimesterEvolution') {
+        loadBimesterEvolutionChart(loadId, chartCfg);
+        return;
+      }
 
       // Handle yearly configuration
       let activeCfg = chartCfg;
@@ -2018,6 +2318,603 @@
     `;
         container.appendChild(card);
       });
+    }
+
+    function getYearLineStyle(yearIndexFromNewest) {
+      if (yearIndexFromNewest === 0) return { lineDashStyle: null, lineWidth: 3, pointSize: 7, cssBorder: 'solid' };
+      if (yearIndexFromNewest === 1) return { lineDashStyle: [6, 4], lineWidth: 2.5, pointSize: 5, cssBorder: 'dashed' };
+      return { lineDashStyle: [2, 3], lineWidth: 2, pointSize: 4, cssBorder: 'dotted' };
+    }
+
+    function parseSocialBimesterTable(socialKey, dt) {
+      const yearsMap = {};
+      const yearSet = new Set();
+      const outliers = [];
+      const colCount = Math.min(BIMESTER_LABELS.length, dt.getNumberOfColumns() - 1);
+
+      for (let r = 0; r < dt.getNumberOfRows(); r++) {
+        const rawYear = dt.getValue(r, 0);
+        if (rawYear === null || rawYear === undefined || rawYear === '') continue;
+        const yearNum = Number(rawYear);
+        const yearStr = Number.isFinite(yearNum) ? String(Math.trunc(yearNum)) : String(rawYear).trim();
+        if (!yearStr) continue;
+
+        yearSet.add(yearStr);
+        if (!yearsMap[yearStr]) yearsMap[yearStr] = {};
+
+        for (let c = 1; c <= colCount; c++) {
+          const bimKey = BIMESTER_LABELS[c - 1];
+          const val = toNumericOrNull(dt.getValue(r, c));
+          const isOutlier = val !== null && Number.isFinite(yearNum) && yearNum >= 2000 && val === yearNum;
+          if (isOutlier) {
+            outliers.push({ social: socialKey, year: yearStr, bimester: bimKey, value: val });
+          }
+          yearsMap[yearStr][bimKey] = { value: val, isOutlier };
+        }
+      }
+
+      return { yearsMap, years: Array.from(yearSet), outliers };
+    }
+
+    function fetchAllSocialBimesterData() {
+      const requests = BIMESTER_SOCIAL_KEYS.map(socialKey => {
+        const gid = SHEETS[socialKey]?.gid;
+        const query = CHARTS_BY_SHEET[socialKey]?.bimestral?.query;
+        if (!gid || !query) {
+          return Promise.reject(new Error(`Falta configuración bimestral para ${socialKey}`));
+        }
+        return fetchSheetTable(gid, query).then(dt => ({ socialKey, dt }));
+      });
+
+      return Promise.allSettled(requests).then(results => {
+        const dataBySocial = {};
+        const allYears = new Set();
+        const outliersDetected = [];
+        const fetchErrors = [];
+
+        results.forEach((res, idx) => {
+          const socialKey = BIMESTER_SOCIAL_KEYS[idx];
+          if (res.status === 'fulfilled') {
+            const parsed = parseSocialBimesterTable(socialKey, res.value.dt);
+            dataBySocial[socialKey] = parsed.yearsMap;
+            parsed.years.forEach(y => allYears.add(y));
+            outliersDetected.push(...parsed.outliers);
+          } else {
+            dataBySocial[socialKey] = {};
+            fetchErrors.push({ social: socialKey, message: res.reason?.message || 'Error desconocido' });
+          }
+        });
+
+        const sortedYears = Array.from(allYears).sort((a, b) => Number(a) - Number(b));
+        return { dataBySocial, availableYears: sortedYears, outliersDetected, fetchErrors };
+      });
+    }
+
+    function loadBimesterEvolutionChart(loadId, chartCfg) {
+      const chartArea = document.getElementById('chart_area');
+      const filterSection = document.getElementById('yearFilterSection');
+      const yearSection = document.getElementById('yearSelectorSection');
+      const bimesterControls = document.getElementById('bimesterControls');
+
+      if (filterSection) filterSection.style.display = 'none';
+      if (yearSection) yearSection.style.display = 'none';
+      selectedFilters.clear();
+
+      document.getElementById('cardTitle').textContent = `${SHEETS[currentSocial].label} — ${chartCfg.label}`;
+
+      if (bimesterState.dataBySocial) {
+        if (bimesterControls) bimesterControls.style.display = 'flex';
+        renderBimesterControls();
+        renderBimesterEvolutionView();
+        return;
+      }
+
+      if (bimesterControls) bimesterControls.style.display = 'none';
+      chartArea.innerHTML = '<div style="display:flex;justify-content:center;align-items:center;height:200px">Cargando datos bimestrales de todas las redes...</div>';
+
+      fetchAllSocialBimesterData()
+        .then(result => {
+          if (loadId !== activeLoadId) return;
+
+          bimesterState.dataBySocial = result.dataBySocial;
+          bimesterState.availableYears = result.availableYears;
+          bimesterState.outliersDetected = result.outliersDetected;
+          bimesterState.fetchErrors = result.fetchErrors;
+
+          if (bimesterState.selectedYears.size === 0) {
+            bimesterState.selectedYears = new Set(result.availableYears);
+          } else {
+            bimesterState.selectedYears = new Set(
+              result.availableYears.filter(y => bimesterState.selectedYears.has(y))
+            );
+          }
+
+          if (bimesterControls) bimesterControls.style.display = 'flex';
+          renderBimesterControls();
+          renderBimesterEvolutionView();
+        })
+        .catch(err => {
+          if (loadId !== activeLoadId) return;
+          chartArea.innerHTML = `<span style="color:var(--danger);font-weight:700;">Error al cargar evolución bimestral: ${escapeHtml(err.message)}</span>`;
+          console.error(err);
+        });
+    }
+
+    function renderBimesterControls() {
+      const container = document.getElementById('bimesterControls');
+      if (!container) return;
+
+      const sortedSelectedYearsDesc = Array.from(bimesterState.selectedYears).sort((a, b) => Number(b) - Number(a));
+      const allSocialsSelected = bimesterState.selectedSocials.size === BIMESTER_SOCIAL_KEYS.length;
+      const allYearsSelected = bimesterState.availableYears.length > 0 && bimesterState.selectedYears.size === bimesterState.availableYears.length;
+      const allBimestersSelected = bimesterState.selectedBimesters.size === bimesterState.availableBimesters.length;
+
+      const socialChipsHtml = BIMESTER_SOCIAL_KEYS.map(key => {
+        const meta = SOCIAL_VISUALS[key];
+        const color = meta.getColor();
+        const isActive = bimesterState.selectedSocials.has(key);
+        return `
+          <button type="button" class="bimester-chip ${isActive ? 'active' : ''}" data-bimester-social="${key}" style="--chip-color: ${color};" aria-pressed="${isActive}">
+            <span class="bimester-dot" style="background:${color};"></span>
+            <span>${escapeHtml(meta.label)}</span>
+          </button>
+        `;
+      }).join('');
+
+      const yearChipsHtml = bimesterState.availableYears.map(year => {
+        const isActive = bimesterState.selectedYears.has(year);
+        return `
+          <button type="button" class="bimester-chip ${isActive ? 'active' : ''}" data-bimester-year="${escapeHtml(year)}" aria-pressed="${isActive}">
+            <span>${escapeHtml(year)}</span>
+          </button>
+        `;
+      }).join('');
+
+      const bimesterChipsHtml = bimesterState.availableBimesters.map(bim => {
+        const isActive = bimesterState.selectedBimesters.has(bim);
+        return `
+          <button type="button" class="bimester-chip ${isActive ? 'active' : ''}" data-bimester-period="${bim}" aria-pressed="${isActive}">
+            <span>${bim}</span>
+          </button>
+        `;
+      }).join('');
+
+      const yearLegendHtml = bimesterState.viewMode === 'overlay' && sortedSelectedYearsDesc.length > 0
+        ? sortedSelectedYearsDesc.map((yr, idx) => {
+            const style = getYearLineStyle(idx);
+            return `<span><span class="bimester-line-sample" style="border-top-style:${style.cssBorder};"></span>${escapeHtml(yr)}</span>`;
+          }).join('')
+        : '';
+
+      const outlierHtml = bimesterState.outliersDetected.length > 0
+        ? `
+          <label class="bimester-outlier-toggle" title="En la planilla de origen algunas celdas como YouTube B1 contienen el número de año (2024/2025/2026) en lugar del engagement.">
+            <input type="checkbox" id="bimesterOutlierToggle" ${bimesterState.ignoreYearDuplicateOutliers ? 'checked' : ''} />
+            <span>Omitir valores atípicos (= año en planilla)</span>
+          </label>
+        `
+        : '';
+
+      container.innerHTML = `
+        <div class="bimester-controls-grid">
+          <div class="bimester-group">
+            <div class="bimester-group-header">
+              <span class="bimester-group-title">Redes Sociales</span>
+              <button type="button" class="bimester-quick-btn" id="toggleAllSocialsBtn">${allSocialsSelected ? 'Solo Instagram' : 'Todas'}</button>
+            </div>
+            <div class="bimester-chips">${socialChipsHtml}</div>
+          </div>
+
+          <div class="bimester-group">
+            <div class="bimester-group-header">
+              <span class="bimester-group-title">Años a comparar</span>
+              <button type="button" class="bimester-quick-btn" id="toggleAllYearsBtn">${allYearsSelected ? 'Último año' : 'Todos'}</button>
+            </div>
+            <div class="bimester-chips">${yearChipsHtml}</div>
+          </div>
+
+          <div class="bimester-group">
+            <div class="bimester-group-header">
+              <span class="bimester-group-title">Bimestres a comparar</span>
+              <button type="button" class="bimester-quick-btn" id="toggleAllBimestersBtn">${allBimestersSelected ? 'Solo B1-B2' : 'Todos'}</button>
+            </div>
+            <div class="bimester-chips">${bimesterChipsHtml}</div>
+          </div>
+        </div>
+
+        <div class="bimester-toolbar">
+          <div class="bimester-mode-group" role="group" aria-label="Modo de visualización">
+            <button type="button" class="bimester-mode-btn ${bimesterState.viewMode === 'overlay' ? 'active' : ''}" data-bimester-mode="overlay">Comparar años (B1–B6)</button>
+            <button type="button" class="bimester-mode-btn ${bimesterState.viewMode === 'timeline' ? 'active' : ''}" data-bimester-mode="timeline">Evolución continua</button>
+          </div>
+          ${yearLegendHtml ? `<div class="bimester-year-legend" title="Estilo de trazo por año">${yearLegendHtml}</div>` : ''}
+          ${outlierHtml}
+        </div>
+      `;
+
+      container.querySelectorAll('[data-bimester-social]').forEach(btn => {
+        btn.onclick = () => {
+          const key = btn.dataset.bimesterSocial;
+          if (bimesterState.selectedSocials.has(key)) bimesterState.selectedSocials.delete(key);
+          else bimesterState.selectedSocials.add(key);
+          renderBimesterControls();
+          renderBimesterEvolutionView();
+        };
+      });
+
+      container.querySelectorAll('[data-bimester-year]').forEach(btn => {
+        btn.onclick = () => {
+          const yr = btn.dataset.bimesterYear;
+          if (bimesterState.selectedYears.has(yr)) bimesterState.selectedYears.delete(yr);
+          else bimesterState.selectedYears.add(yr);
+          renderBimesterControls();
+          renderBimesterEvolutionView();
+        };
+      });
+
+      container.querySelectorAll('[data-bimester-period]').forEach(btn => {
+        btn.onclick = () => {
+          const bim = btn.dataset.bimesterPeriod;
+          if (bimesterState.selectedBimesters.has(bim)) bimesterState.selectedBimesters.delete(bim);
+          else bimesterState.selectedBimesters.add(bim);
+          renderBimesterControls();
+          renderBimesterEvolutionView();
+        };
+      });
+
+      container.querySelectorAll('[data-bimester-mode]').forEach(btn => {
+        btn.onclick = () => {
+          bimesterState.viewMode = btn.dataset.bimesterMode;
+          renderBimesterControls();
+          renderBimesterEvolutionView();
+        };
+      });
+
+      const allSocialsBtn = document.getElementById('toggleAllSocialsBtn');
+      if (allSocialsBtn) {
+        allSocialsBtn.onclick = () => {
+          if (allSocialsSelected) bimesterState.selectedSocials = new Set(['Instagram']);
+          else bimesterState.selectedSocials = new Set(BIMESTER_SOCIAL_KEYS);
+          renderBimesterControls();
+          renderBimesterEvolutionView();
+        };
+      }
+
+      const allYearsBtn = document.getElementById('toggleAllYearsBtn');
+      if (allYearsBtn) {
+        allYearsBtn.onclick = () => {
+          if (allYearsSelected && bimesterState.availableYears.length > 0) {
+            bimesterState.selectedYears = new Set([bimesterState.availableYears[bimesterState.availableYears.length - 1]]);
+          } else {
+            bimesterState.selectedYears = new Set(bimesterState.availableYears);
+          }
+          renderBimesterControls();
+          renderBimesterEvolutionView();
+        };
+      }
+
+      const allBimsBtn = document.getElementById('toggleAllBimestersBtn');
+      if (allBimsBtn) {
+        allBimsBtn.onclick = () => {
+          if (allBimestersSelected) bimesterState.selectedBimesters = new Set(['B1', 'B2']);
+          else bimesterState.selectedBimesters = new Set(bimesterState.availableBimesters);
+          renderBimesterControls();
+          renderBimesterEvolutionView();
+        };
+      }
+
+      const outlierCheckbox = document.getElementById('bimesterOutlierToggle');
+      if (outlierCheckbox) {
+        outlierCheckbox.onchange = () => {
+          bimesterState.ignoreYearDuplicateOutliers = outlierCheckbox.checked;
+          renderBimesterEvolutionView();
+        };
+      }
+    }
+
+    function getBimesterCellValue(socialKey, year, bimester) {
+      const cell = bimesterState.dataBySocial?.[socialKey]?.[year]?.[bimester];
+      if (!cell || cell.value === null) return null;
+      if (bimesterState.ignoreYearDuplicateOutliers && cell.isOutlier) return null;
+      return cell.value;
+    }
+
+    function renderBimesterEvolutionView() {
+      const chartArea = document.getElementById('chart_area');
+      const infoDiv = document.getElementById('chartInfo');
+      const auxGroup = document.getElementById('auxGroup');
+      const auxContainer = document.getElementById('auxCardsContainer');
+      const subtitle = document.getElementById('auxSubtitle');
+
+      infoDiv.textContent = bimesterState.fetchErrors.length > 0
+        ? `Aviso: no se pudieron cargar datos de ${bimesterState.fetchErrors.map(e => e.social).join(', ')}.`
+        : '';
+
+      const activeSocials = BIMESTER_SOCIAL_KEYS.filter(s => bimesterState.selectedSocials.has(s));
+      const activeYearsAsc = bimesterState.availableYears.filter(y => bimesterState.selectedYears.has(y));
+      const activeYearsDesc = [...activeYearsAsc].sort((a, b) => Number(b) - Number(a));
+      const activeBimesters = bimesterState.availableBimesters.filter(b => bimesterState.selectedBimesters.has(b));
+
+      if (activeSocials.length === 0 || activeYearsAsc.length === 0 || activeBimesters.length === 0) {
+        chartArea.innerHTML = '<div style="display:flex;justify-content:center;align-items:center;height:240px;color:var(--text-muted);font-weight:600;text-align:center;padding:1rem;">Seleccioná al menos una red social, un año y un bimestre para visualizar la evolución.</div>';
+        auxContainer.innerHTML = '';
+        if (auxGroup) auxGroup.style.display = 'none';
+        return;
+      }
+
+      const dataTable = new google.visualization.DataTable();
+      const seriesOptions = {};
+      let seriesIdx = 0;
+
+      if (bimesterState.viewMode === 'overlay') {
+        dataTable.addColumn('string', 'Bimestre');
+
+        const activeSeries = [];
+        activeSocials.forEach(social => {
+          const color = SOCIAL_VISUALS[social].getColor();
+          activeYearsDesc.forEach((year, yIdx) => {
+            if (!bimesterState.dataBySocial?.[social]?.[year]) return;
+            const style = getYearLineStyle(yIdx);
+            const seriesLabel = `${SOCIAL_VISUALS[social].label} · ${year}`;
+            dataTable.addColumn('number', seriesLabel);
+            seriesOptions[seriesIdx++] = {
+              color,
+              lineDashStyle: style.lineDashStyle,
+              lineWidth: style.lineWidth,
+              pointSize: style.pointSize
+            };
+            activeSeries.push({ social, year });
+          });
+        });
+
+        if (activeSeries.length === 0) {
+          chartArea.innerHTML = '<div style="display:flex;justify-content:center;align-items:center;height:240px;color:var(--text-muted);font-weight:600;">No hay datos disponibles para la combinación seleccionada.</div>';
+          auxContainer.innerHTML = '';
+          if (auxGroup) auxGroup.style.display = 'none';
+          return;
+        }
+
+        activeBimesters.forEach(bim => {
+          const row = [bim];
+          activeSeries.forEach(({ social, year }) => {
+            const val = getBimesterCellValue(social, year, bim);
+            if (val === null) {
+              row.push(null);
+            } else {
+              const formatted = `${val.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
+              row.push({ v: val, f: formatted });
+            }
+          });
+          dataTable.addRow(row);
+        });
+      } else {
+        dataTable.addColumn('string', 'Período');
+        activeSocials.forEach(social => {
+          const color = SOCIAL_VISUALS[social].getColor();
+          dataTable.addColumn('number', SOCIAL_VISUALS[social].label);
+          seriesOptions[seriesIdx++] = {
+            color,
+            lineWidth: 3,
+            pointSize: 6
+          };
+        });
+
+        activeYearsAsc.forEach(year => {
+          activeBimesters.forEach(bim => {
+            const row = [`${year} · ${bim}`];
+            activeSocials.forEach(social => {
+              const val = getBimesterCellValue(social, year, bim);
+              if (val === null) {
+                row.push(null);
+              } else {
+                const formatted = `${val.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
+                row.push({ v: val, f: formatted });
+              }
+            });
+            dataTable.addRow(row);
+          });
+        });
+      }
+
+      const options = buildOptions('Engagement por bimestre', seriesIdx);
+      const isLight = document.body.classList.contains('light-mode');
+      const isMobile = window.innerWidth < 768;
+      options.series = seriesOptions;
+      options.focusTarget = 'category';
+      options.interpolateNulls = false;
+      options.curveType = 'none';
+      options.crosshair = { trigger: 'both', orientation: 'vertical', color: isLight ? '#94a3b8' : '#475569' };
+      options.legend.maxLines = 5;
+      options.chartArea.bottom = isMobile ? 80 : 105;
+      options.vAxis.format = '#,##0.##';
+      options.vAxis.viewWindow = { min: 0 };
+      options.tooltip = { isHtml: false };
+
+      const chartObj = new google.visualization.LineChart(chartArea);
+      chartObj.draw(dataTable, options);
+
+      renderBimesterSummary(auxGroup, subtitle, auxContainer, activeSocials, activeYearsAsc, activeBimesters);
+    }
+
+    function renderBimesterSummary(auxGroup, subtitle, container, activeSocials, activeYearsAsc, activeBimesters) {
+      if (!auxGroup || !container) return;
+
+      const records = [];
+      activeSocials.forEach(social => {
+        activeYearsAsc.forEach(year => {
+          if (!bimesterState.dataBySocial?.[social]?.[year]) return;
+          const points = activeBimesters.map(bim => ({
+            bimester: bim,
+            value: getBimesterCellValue(social, year, bim)
+          }));
+          const validPoints = points.filter(p => p.value !== null);
+          if (validPoints.length === 0) return;
+
+          const first = validPoints[0];
+          const last = validPoints[validPoints.length - 1];
+          const vaTotal = validPoints.length >= 2 ? (last.value - first.value) : null;
+          const vrTotal = (validPoints.length >= 2 && first.value !== 0)
+            ? ((last.value - first.value) / first.value) * 100
+            : null;
+          const avg = validPoints.reduce((acc, p) => acc + p.value, 0) / validPoints.length;
+          const maxPt = validPoints.reduce((best, p) => (p.value > best.value ? p : best), validPoints[0]);
+          const minPt = validPoints.reduce((low, p) => (p.value < low.value ? p : low), validPoints[0]);
+
+          const stepDiffs = [];
+          for (let i = 1; i < points.length; i++) {
+            const prev = points[i - 1];
+            const curr = points[i];
+            const va = (prev.value !== null && curr.value !== null) ? (curr.value - prev.value) : null;
+            const vr = (prev.value !== null && curr.value !== null && prev.value !== 0)
+              ? ((curr.value - prev.value) / prev.value) * 100
+              : null;
+            stepDiffs.push({
+              from: prev.bimester,
+              to: curr.bimester,
+              va,
+              vr
+            });
+          }
+
+          records.push({
+            social,
+            year,
+            color: SOCIAL_VISUALS[social].getColor(),
+            points,
+            validPoints,
+            first,
+            last,
+            vaTotal,
+            vrTotal,
+            avg,
+            maxPt,
+            minPt,
+            stepDiffs
+          });
+        });
+      });
+
+      if (records.length === 0) {
+        container.innerHTML = '';
+        auxGroup.style.display = 'none';
+        return;
+      }
+
+      auxGroup.style.display = 'flex';
+      subtitle.textContent = 'Tendencias y diferencias entre bimestres';
+
+      const activeOutliers = bimesterState.outliersDetected.filter(o =>
+        bimesterState.selectedSocials.has(o.social) &&
+        bimesterState.selectedYears.has(o.year) &&
+        bimesterState.selectedBimesters.has(o.bimester)
+      );
+
+      const noticeHtml = (activeOutliers.length > 0 && bimesterState.ignoreYearDuplicateOutliers)
+        ? `<div class="bimester-notice">Se omitieron ${activeOutliers.length} celda(s) atípica(s) donde la planilla de origen repite el año como valor (${activeOutliers.map(o => `${escapeHtml(o.social)} ${escapeHtml(o.year)} ${escapeHtml(o.bimester)} = ${o.value}`).join(', ')}). Podés mostrarlas desde la casilla superior.</div>`
+        : '';
+
+      const cardsHtml = records.map(rec => {
+        const lastFormatted = formatVariationNumber(rec.last.value, '%', false);
+        const avgFormatted = formatVariationNumber(rec.avg, '%', false);
+        const vaFormatted = formatVariationNumber(rec.vaTotal, ' pp', true);
+        const vrFormatted = formatVariationNumber(rec.vrTotal, '%', true);
+        const trendTitle = rec.validPoints.length >= 2
+          ? `${rec.first.bimester} → ${rec.last.bimester}`
+          : rec.first.bimester;
+
+        const stepsHtml = rec.stepDiffs.length > 0
+          ? `
+            <hr/>
+            <div style="font-size:0.75rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin-bottom:0.25rem;">Diferencia entre bimestres</div>
+            <div class="bimester-steps-list">
+              ${rec.stepDiffs.map(s => `
+                <div class="bimester-step-pill">
+                  <span class="bimester-step-label">${escapeHtml(s.from)} → ${escapeHtml(s.to)}</span>
+                  <span class="${getVariationClass(s.va)}" style="font-weight:800;">${formatVariationNumber(s.va, ' pp', true)}</span>
+                  <span class="${getVariationClass(s.vr)}" style="font-size:0.7rem;">${formatVariationNumber(s.vr, '%', true)}</span>
+                </div>
+              `).join('')}
+            </div>
+          `
+          : '';
+
+        return `
+          <div class="card card-top card-comparativa" style="border-top-color:${rec.color};">
+            <div class="card-rank" style="background:color-mix(in srgb, ${rec.color} 18%, transparent);color:var(--text-main);">
+              <span class="bimester-dot" style="background:${rec.color};display:inline-block;margin-right:0.35rem;vertical-align:middle;"></span>
+              ${escapeHtml(SOCIAL_VISUALS[rec.social].label)} · ${escapeHtml(rec.year)}
+            </div>
+            <div class="card-main">${escapeHtml(rec.last.bimester)}: ${lastFormatted}</div>
+            <div class="card-submain">Promedio período: <strong>${avgFormatted}</strong> · Rango ${escapeHtml(trendTitle)}</div>
+            <div class="comp-var-grid">
+              <div class="comp-var-box" title="Variación absoluta entre primer y último bimestre seleccionado">
+                <span class="comp-var-label">Tendencia VA (${escapeHtml(trendTitle)})</span>
+                <span class="comp-var-value ${getVariationClass(rec.vaTotal)}">${vaFormatted}</span>
+              </div>
+              <div class="comp-var-box" title="Variación relativa entre primer y último bimestre seleccionado">
+                <span class="comp-var-label">Tendencia VR</span>
+                <span class="comp-var-value ${getVariationClass(rec.vrTotal)}">${vrFormatted}</span>
+              </div>
+            </div>
+            <div class="card-stats">
+              <strong>Máximo:</strong> ${escapeHtml(rec.maxPt.bimester)} (${formatVariationNumber(rec.maxPt.value, '%', false)})<br/>
+              <strong>Mínimo:</strong> ${escapeHtml(rec.minPt.bimester)} (${formatVariationNumber(rec.minPt.value, '%', false)})
+              ${stepsHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const tableHeaders = activeBimesters.map(b => `<th>${escapeHtml(b)}</th>`).join('');
+      const tableRows = records.map(rec => {
+        const cells = rec.points.map((pt, idx) => {
+          if (pt.value === null) return `<td><span class="comp-neutral">N/D</span></td>`;
+          const valStr = formatVariationNumber(pt.value, '%', false);
+          let deltaHtml = '';
+          if (idx > 0 && rec.points[idx - 1].value !== null) {
+            const diff = pt.value - rec.points[idx - 1].value;
+            deltaHtml = `<span class="bimester-table-delta ${getVariationClass(diff)}">${formatVariationNumber(diff, ' pp', true)}</span>`;
+          }
+          return `<td><strong>${valStr}</strong>${deltaHtml}</td>`;
+        }).join('');
+
+        return `
+          <tr>
+            <td>
+              <span class="bimester-net-badge">
+                <span class="bimester-dot" style="background:${rec.color};"></span>
+                <span>${escapeHtml(SOCIAL_VISUALS[rec.social].label)} · ${escapeHtml(rec.year)}</span>
+              </span>
+            </td>
+            ${cells}
+            <td>
+              <span class="${getVariationClass(rec.vaTotal)}" style="font-weight:800;">${formatVariationNumber(rec.vaTotal, ' pp', true)}</span>
+              <span class="bimester-table-delta ${getVariationClass(rec.vrTotal)}">${formatVariationNumber(rec.vrTotal, '%', true)}</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        ${noticeHtml}
+        <div class="card-grid" style="width:100%">
+          ${cardsHtml}
+        </div>
+        <div class="bimester-table-wrap">
+          <table class="bimester-table">
+            <thead>
+              <tr>
+                <th>Red · Año</th>
+                ${tableHeaders}
+                <th>Tendencia (Inicio → Fin)</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${tableRows}
+            </tbody>
+          </table>
+        </div>
+      `;
     }
 
   </script>
